@@ -1,0 +1,197 @@
+{
+  "project": "OrbitShield Risk AI",
+  "best_model_key": "xgboost",
+  "best_model_name": "XGBClassifier",
+  "target_classes": [
+    "HIGH",
+    "LOW",
+    "MEDIUM"
+  ],
+  "feature_columns": [
+    "object_type",
+    "distance_km",
+    "relative_velocity_kms",
+    "object_size_m",
+    "altitude_km",
+    "inclination_deg",
+    "orbit_density",
+    "battery_level",
+    "internal_temperature",
+    "signal_strength",
+    "cpu_usage",
+    "time_since_last_contact_min",
+    "sensor_health",
+    "fuel_level",
+    "maneuver_capacity",
+    "collision_probability"
+  ],
+  "numeric_features": [
+    "distance_km",
+    "relative_velocity_kms",
+    "object_size_m",
+    "altitude_km",
+    "inclination_deg",
+    "orbit_density",
+    "battery_level",
+    "internal_temperature",
+    "signal_strength",
+    "cpu_usage",
+    "time_since_last_contact_min",
+    "fuel_level",
+    "maneuver_capacity",
+    "collision_probability"
+  ],
+  "categorical_features": [
+    "object_type",
+    "sensor_health"
+  ],
+  "dropped_columns": [
+    "satellite_id",
+    "risk_score"
+  ],
+  "selection_metric": "f1_macro",
+  "best_model_metrics": {
+    "model": "XGBClassifier",
+    "model_key": "xgboost",
+    "accuracy": 0.875,
+    "precision_macro": 0.8772067221406429,
+    "recall_macro": 0.875,
+    "f1_macro": 0.8757415637328388
+  },
+  "all_model_metrics": [
+    {
+      "model": "XGBClassifier",
+      "model_key": "xgboost",
+      "accuracy": 0.875,
+      "precision_macro": 0.8772067221406429,
+      "recall_macro": 0.875,
+      "f1_macro": 0.8757415637328388
+    },
+    {
+      "model": "Logistic Regression",
+      "model_key": "logistic_regression",
+      "accuracy": 0.8722222222222222,
+      "precision_macro": 0.8753507210406286,
+      "recall_macro": 0.8722222222222222,
+      "f1_macro": 0.873225706044016
+    },
+    {
+      "model": "MLPClassifier",
+      "model_key": "mlp",
+      "accuracy": 0.8680555555555556,
+      "precision_macro": 0.8696586470925785,
+      "recall_macro": 0.8680555555555557,
+      "f1_macro": 0.8686779387010558
+    }
+  ],
+  "classification_reports": {
+    "logistic_regression": {
+      "classification_report": {
+        "HIGH": {
+          "precision": 0.9336283185840708,
+          "recall": 0.8791666666666667,
+          "f1-score": 0.9055793991416309,
+          "support": 240.0
+        },
+        "LOW": {
+          "precision": 0.9033613445378151,
+          "recall": 0.8958333333333334,
+          "f1-score": 0.899581589958159,
+          "support": 240.0
+        },
+        "MEDIUM": {
+          "precision": 0.7890625,
+          "recall": 0.8416666666666667,
+          "f1-score": 0.8145161290322581,
+          "support": 240.0
+        },
+        "accuracy": 0.8722222222222222,
+        "macro avg": {
+          "precision": 0.8753507210406286,
+          "recall": 0.8722222222222222,
+          "f1-score": 0.873225706044016,
+          "support": 720.0
+        },
+        "weighted avg": {
+          "precision": 0.8753507210406286,
+          "recall": 0.8722222222222222,
+          "f1-score": 0.8732257060440161,
+          "support": 720.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n        HIGH       0.93      0.88      0.91       240\n         LOW       0.90      0.90      0.90       240\n      MEDIUM       0.79      0.84      0.81       240\n\n    accuracy                           0.87       720\n   macro avg       0.88      0.87      0.87       720\nweighted avg       0.88      0.87      0.87       720\n"
+    },
+    "mlp": {
+      "classification_report": {
+        "HIGH": {
+          "precision": 0.9224137931034483,
+          "recall": 0.8916666666666667,
+          "f1-score": 0.9067796610169492,
+          "support": 240.0
+        },
+        "LOW": {
+          "precision": 0.895397489539749,
+          "recall": 0.8916666666666667,
+          "f1-score": 0.8935281837160751,
+          "support": 240.0
+        },
+        "MEDIUM": {
+          "precision": 0.7911646586345381,
+          "recall": 0.8208333333333333,
+          "f1-score": 0.8057259713701431,
+          "support": 240.0
+        },
+        "accuracy": 0.8680555555555556,
+        "macro avg": {
+          "precision": 0.8696586470925785,
+          "recall": 0.8680555555555557,
+          "f1-score": 0.8686779387010558,
+          "support": 720.0
+        },
+        "weighted avg": {
+          "precision": 0.8696586470925785,
+          "recall": 0.8680555555555556,
+          "f1-score": 0.8686779387010558,
+          "support": 720.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n        HIGH       0.92      0.89      0.91       240\n         LOW       0.90      0.89      0.89       240\n      MEDIUM       0.79      0.82      0.81       240\n\n    accuracy                           0.87       720\n   macro avg       0.87      0.87      0.87       720\nweighted avg       0.87      0.87      0.87       720\n"
+    },
+    "xgboost": {
+      "classification_report": {
+        "HIGH": {
+          "precision": 0.9427312775330396,
+          "recall": 0.8916666666666667,
+          "f1-score": 0.9164882226980728,
+          "support": 240.0
+        },
+        "LOW": {
+          "precision": 0.8888888888888888,
+          "recall": 0.9,
+          "f1-score": 0.8944099378881988,
+          "support": 240.0
+        },
+        "MEDIUM": {
+          "precision": 0.8,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.8163265306122449,
+          "support": 240.0
+        },
+        "accuracy": 0.875,
+        "macro avg": {
+          "precision": 0.8772067221406429,
+          "recall": 0.875,
+          "f1-score": 0.8757415637328388,
+          "support": 720.0
+        },
+        "weighted avg": {
+          "precision": 0.8772067221406428,
+          "recall": 0.875,
+          "f1-score": 0.875741563732839,
+          "support": 720.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n        HIGH       0.94      0.89      0.92       240\n         LOW       0.89      0.90      0.89       240\n      MEDIUM       0.80      0.83      0.82       240\n\n    accuracy                           0.88       720\n   macro avg       0.88      0.88      0.88       720\nweighted avg       0.88      0.88      0.88       720\n"
+    }
+  }
+}
